@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tushar Daf – Electrical, PLC and Robotics Engineer</title>
+<meta name="claude:search" content="Personal portfolio and CV of Tushar Daf, an electrical engineer working in PLC programming, robotics and industrial automation. The page has an interactive ladder-logic diagram in the hero, work experience, skills, projects, education, certificates and contact details. Resume website, engineer portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf1f4; --surface:#ffffff; --ink:#14213d; --muted:#4d5b72; --line:#c5cfda;
+  --wire:#8a99ad; --amber:#e8a200; --amber-ink:#14213d; --link:#0b5cad;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a2b; --surface:#16243a; --ink:#e8eef6; --muted:#a3b1c6; --line:#2c3d57;
+    --wire:#5d7190; --amber:#f5b82e; --amber-ink:#0f1a2b; --link:#7db8ff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a2b; --surface:#16243a; --ink:#e8eef6; --muted:#a3b1c6; --line:#2c3d57;
+  --wire:#5d7190; --amber:#f5b82e; --amber-ink:#0f1a2b; --link:#7db8ff; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1px);background-size:36px 36px;color:var(--ink);font:400 1.05rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 clamp(1rem,5vw,2rem)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(3.6rem,13vw,8.5rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,5vw,2.8rem);font-weight:700;margin-bottom:1.5rem}
+h3{font-size:1.6rem;font-weight:500}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap;padding:1.2rem 0;font-weight:500}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--amber)}
+header{padding-bottom:3rem;border-bottom:4px solid var(--amber);background:linear-gradient(180deg,color-mix(in srgb,var(--amber) 26%,transparent),color-mix(in srgb,var(--bg) 85%,transparent) 80%)}
+.role{font-size:1.25rem;color:var(--muted);max-width:36rem;margin:1rem 0 2.5rem}
+/* ladder-logic hero */
+.rung{display:flex;align-items:center;border-left:5px solid var(--ink);border-right:5px solid var(--ink);padding:2.2rem 0;margin-top:1rem}
+.wire{flex:1;height:4px;background:var(--wire);transition:background .3s;min-width:.6rem}
+.rung.on .wire{background:var(--amber)}
+.contact{background:none;border:0;padding:0 .2rem;cursor:pointer;color:var(--ink);font:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.contact .sym{display:flex;align-items:center;gap:1.1rem;height:3rem}
+.contact .sym::before,.contact .sym::after{content:"";width:5px;height:100%;background:var(--ink);transition:transform .25s}
+.contact[aria-pressed="false"] .sym::after{transform:rotate(-24deg) translateX(-4px)}
+.contact span.l{font-size:.9rem;font-weight:500;max-width:6rem;line-height:1.25}
+.coil{display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.9rem;font-weight:500;padding:0 .2rem}
+.coil i{width:3.4rem;height:3.4rem;border-radius:50%;border:5px solid var(--ink);display:block;transition:all .3s}
+.rung.on .coil i{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 8px color-mix(in srgb,var(--amber) 28%,transparent)}
+.hint{color:var(--muted);font-size:.95rem;margin:.8rem 0 0;min-height:1.6em}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+.timeline{border-left:3px solid var(--wire);margin:0;padding:0 0 0 1.6rem;list-style:none}
+.timeline li{position:relative;padding-bottom:2.2rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.6rem - 9px);top:.55rem;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--wire)}
+.timeline li.now::before{background:var(--amber);border-color:var(--amber)}
+.when{color:var(--muted);font-size:.95rem;font-weight:500}
+.timeline p{margin:.4rem 0 0;max-width:40rem}
+.timeline ul{margin:.6rem 0 0;padding-left:1.2rem;max-width:40rem}
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.modules div{background:var(--surface);padding:1.4rem}
+.modules p{margin:.5rem 0 0;color:var(--muted);font-size:.98rem}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:34rem;background:var(--surface)}
+th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--muted);font-size:.92rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2.5rem}
+ul.plain{padding-left:1.2rem;margin:0}
+ul.plain li{margin-bottom:.6rem}
+.contact-list{font-size:1.3rem;line-height:2}
+.project{background:var(--surface);border-left:5px solid var(--amber);padding:1.4rem 1.5rem;max-width:40rem}
+.project p{margin:.5rem 0 1rem}
+.project,.modules div,table{box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 10%,transparent)}
+.modules{box-shadow:none}
+.modules div{border-top:4px solid var(--amber)}
+section{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+html{font-size:clamp(15px,1.2vw + 12px,18px)}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+button.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:2rem;padding:.3rem .9rem;font:inherit;font-size:.9rem;cursor:pointer;margin-left:auto}
+@media (max-width:34rem){.contact span.l{font-size:.78rem;max-width:4.2rem}.coil i{width:2.6rem;height:2.6rem}.contact .sym{gap:.7rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <button class="theme" id="theme" type="button">Switch theme</button>
+    </nav>
+    <h1>Tushar Daf</h1>
+    <p class="role">Electrical engineer in robotics, PLC programming and industrial automation. B.Tech 2025, now working at Ador Welding Ltd.</p>
+    <div class="rung" id="rung">
+      <div class="wire"></div>
+      <button class="contact" aria-pressed="false" type="button"><span class="sym"></span><span class="l">PLC programming</span></button>
+      <div class="wire"></div>
+      <button class="contact" aria-pressed="false" type="button"><span class="sym"></span><span class="l">Robotics</span></button>
+      <div class="wire"></div>
+      <button class="contact" aria-pressed="false" type="button"><span class="sym"></span><span class="l">Circuit design</span></button>
+      <div class="wire"></div>
+      <div class="coil"><i></i><span>Ready to build</span></div>
+      <div class="wire" style="max-width:1rem;min-width:.5rem"></div>
+    </div>
+    <p class="hint" id="hint" aria-live="polite">Close all three contacts to energise the coil.</p>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="experience">
+  <h2>Experience</h2>
+  <ol class="timeline">
+    <li class="now">
+      <h3>Ador Welding Ltd.</h3>
+      <div class="when">Sep 2026 – present</div>
+      <p>Robotics engineer, PLC programmer and electrical engineer.</p>
+    </li>
+    <li>
+      <h3>Suresh Indu Laser Pvt Ltd</h3>
+      <div class="when">Aug 2025 – May 2026 · Production trainee engineer</div>
+      <p>A laser manufacturing company in India that makes laser marking, welding, engraving and cutting machines.</p>
+      <ul>
+        <li>Assisted in production planning and scheduling.</li>
+        <li>Monitored machine performance and reported issues.</li>
+        <li>Supported process improvement: cycle time and waste reduction.</li>
+        <li>Maintained production reports and documentation.</li>
+        <li>Learned quality control tools: inspection and root cause analysis.</li>
+        <li>Repaired and maintained laser cutting heads.</li>
+      </ul>
+    </li>
+    <li>
+      <h3>Bajaj Engineering Skills Training (BEST)</h3>
+      <div class="when">6-month internship · BEST centre at BIT, Wardha</div>
+      <p>Certification by Bajaj Auto Ltd. and the Automotive Skills Development Council (ASDC) on completing four modules.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="skills">
+  <h2>What I trained in</h2>
+  <div class="modules">
+    <div><h3>Mechatronics</h3><p>Pneumatic and hydraulic systems, industrial sensors, electrical circuit design in EPLAN, TPM, safety protocols.</p></div>
+    <div><h3>Motion control and sensors</h3><p>PLC programming and HMI design on Siemens and Mitsubishi, CNC systems, servo motors, VFDs, PID tuning.</p></div>
+    <div><h3>Robotics and automation</h3><p>SCARA, COBOT and articulated robots, AMRs, safety relays, modular automation.</p></div>
+    <div><h3>Industry 4.0</h3><p>IIoT and smart manufacturing, AI, machine learning, computer vision, AR and VR.</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="project">
+    <h3>Lighting design with DIALux evo</h3>
+    <p>A lighting design project done in DIALux evo, lighting design software used for lighting calculations.</p>
+    <a href="https://lnkd.in/p/dZWN2id8" target="_blank" rel="noopener">View the project on LinkedIn</a>
+  </div>
+  <div class="project" style="margin-top:1.5rem">
+    <h3>Industrial visit report</h3>
+    <p>A report on an industrial visit, written to record what I observed about how a working industrial facility runs.</p>
+    <a href="https://lnkd.in/p/dDyuq5nw" target="_blank" rel="noopener">Read the report on LinkedIn</a>
+  </div>
+  <h3 style="margin:2.5rem 0 1rem">Academic projects</h3>
+  <ul class="plain">
+    <li>Automatic battery charging system for electric vehicles</li>
+    <li>Design of a DC regulated power supply</li>
+  </ul>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Degree</th><th>Board</th><th>Institute</th><th>Score</th><th>Year</th></tr></thead>
+      <tbody>
+        <tr><td>B.Tech, Electrical Engineering</td><td>DBATU</td><td>Bajaj Institute of Technology</td><td>6.80 CGPA</td><td>2025</td></tr>
+        <tr><td>Class XII</td><td>HSC</td><td>New English Junior College</td><td>90.60%</td><td>2021</td></tr>
+        <tr><td>Class X</td><td>SSC</td><td>Sarswati Vidya Mandir</td><td>83.60%</td><td>2019</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="margin:2.5rem 0 1rem">Certificates</h3>
+  <ul class="plain">
+    <li>BMS (Bajaj Manufacturing System)</li>
+    <li>DIALux evo for Beginners</li>
+    <li>AutoCAD 2023 Master Class: Produce Amazing Site Plans Quickly</li>
+    <li>Complete course on developing a Solar Power Project + Model</li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Get in touch</h2>
+  <div class="two">
+    <div class="contact-list">
+      <a href="mailto:tushardaf@gmail.com">tushardaf@gmail.com</a><br>
+      <a href="tel:+917414923882">+91 74149 23882</a>
+    </div>
+    <p>Outside work I practise yoga, explore new places and keep learning new things.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Tushar Daf</div></footer>
+
+<script>
+(function(){
+  var rung=document.getElementById('rung'),hint=document.getElementById('hint'),
+      cs=rung.querySelectorAll('.contact');
+  function update(){
+    var n=0;cs.forEach(function(c){if(c.getAttribute('aria-pressed')==='true')n++});
+    var on=n===cs.length;rung.classList.toggle('on',on);
+    hint.textContent=on?'Circuit complete. Let’s talk: tushardaf@gmail.com':
+      (n+' of '+cs.length+' contacts closed.');
+  }
+  cs.forEach(function(c){c.addEventListener('click',function(){
+    c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');update();
+  })});
+  var root=document.documentElement,btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+  });
+})();
+</script>
+</body>
+</html>
